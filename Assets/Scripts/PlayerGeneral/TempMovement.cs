@@ -1,10 +1,11 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class TempMovement : MonoBehaviour
 {
-    struct SpeedMultiplierData
+    [System.Serializable]
+    public struct SpeedMultiplierData
     {
         public float Multiplier;
         public float EndTime; // using scaled time
@@ -16,11 +17,18 @@ public class TempMovement : MonoBehaviour
         }
     }
 
+
     [SerializeField] bool horizontalOnly = true;
     [SerializeField] float moveSpeed = 5.0f;
     Vector2 moveInput;
 
-    readonly List<SpeedMultiplierData> speedMultipliers = new();
+    /*readonly*/
+    public List<SpeedMultiplierData> speedMultipliers;
+
+    private void Awake()
+    {
+        speedMultipliers = new List<SpeedMultiplierData>();
+    }
 
     public void OnMoveInput(InputAction.CallbackContext context)
     {
@@ -29,27 +37,15 @@ public class TempMovement : MonoBehaviour
 
     private void Update()
     {
-        var multiplier = 1.0f;
-
-        if (speedMultipliers.Count > 0)
-        {
-            var avg = 0.0f;
-            for (int i = 0; i < speedMultipliers.Count; i++)
-            {
-                if (speedMultipliers[i].EndTime - Time.time <= 0.0f) speedMultipliers.RemoveAt(i);
-                else avg += speedMultipliers[i].Multiplier;
-            }
-
-            if (speedMultipliers.Count > 0) multiplier = avg / speedMultipliers.Count;
-        }
-
+        // Camera-relative movement, not used now since we want it to be global axis-restricted
         //var movement = Camera.main.transform.TransformDirection(moveInput.x, 0.0f, horizontalOnly ? 0.0f : moveInput.y);
         //movement = moveSpeed * multiplier * Time.deltaTime * Vector3.ProjectOnPlane(movement, Vector3.up).normalized;
-        var movement = moveSpeed * multiplier * Time.deltaTime * new Vector3(moveInput.x, 0.0f, horizontalOnly ? 0.0f : moveInput.y).normalized;
+
+        var movement = moveSpeed * SpeedMultiplierNow() * Time.deltaTime * new Vector3(moveInput.x, 0.0f, horizontalOnly ? 0.0f : moveInput.y).normalized;
         transform.Translate(movement);
     }
 
-    public void SetSpeedMultiplier(float multiplier, float duration)
+    public void AddSpeedMultiplier(float multiplier, float duration)
     {
         speedMultipliers.Add(new(multiplier, Time.time + duration));
     }
@@ -58,21 +54,22 @@ public class TempMovement : MonoBehaviour
     // same averaging as Update above, and it clears out boosts that have run out
     public float SpeedMultiplierNow()
     {
-        float total = 0f;
-        int count = 0;
-
-        for (int i = speedMultipliers.Count - 1; i >= 0; i--)
+        float total = 1.0f;
+        
+        for (int i = 0; i < speedMultipliers.Count; i++)
         {
-            if (speedMultipliers[i].EndTime <= Time.time) speedMultipliers.RemoveAt(i);
-            else
+            var data = speedMultipliers[i];
+
+            if (data.EndTime - Time.time <= 0.0f)
             {
-                total += speedMultipliers[i].Multiplier;
-                count++;
+                speedMultipliers.RemoveAt(i);
+                i--;
             }
+            else total *= data.Multiplier;
         }
 
-        if (count == 0) return 1f;
-        return total / count;
+        if (speedMultipliers.Count == 0) return 1f;
+        return total;
     }
     #endregion
 }

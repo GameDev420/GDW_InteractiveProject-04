@@ -10,8 +10,11 @@ public class CheckpointManager : MonoBehaviour
 
     public int NumCheckpoints => checkpoints.Length;
 
-    public float lapspeedgain = 0.15f; 
+    public float lapspeedgain = 0.15f;
+    public float singleplayerlapspeedgain = 0.25f;
     public float speedeasetime = 3f;
+
+    float Lapspeedgain => PlayerManager.IsSinglePlayer ? singleplayerlapspeedgain : lapspeedgain;
 
     float racespeed = 1f; 
     int mostlaps;
@@ -41,9 +44,9 @@ public class CheckpointManager : MonoBehaviour
         }
 
         // ease up towards the speed for that many laps, one lap's worth every speedeasetime seconds
-        float wanted = 1f + lapspeedgain * mostlaps;
+        float wanted = 1f + Lapspeedgain * mostlaps;
         float rate = 1000f;
-        if (speedeasetime > 0f) rate = lapspeedgain / speedeasetime;
+        if (speedeasetime > 0f) rate = Lapspeedgain / speedeasetime;
         racespeed = Mathf.MoveTowards(racespeed, wanted, rate * Time.deltaTime);
     }
 

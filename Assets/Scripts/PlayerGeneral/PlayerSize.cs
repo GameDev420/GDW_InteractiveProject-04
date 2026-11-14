@@ -25,6 +25,6 @@ public class PlayerSize : MonoBehaviour
         transform.localScale = initScale * multiplier;
         if (onSizeChanged != null) onSizeChanged.Invoke(multiplier);
 
-        if (walking != null) walking.SetSpeedMultiplier(multiplier, duration);
+        if (walking != null && duration > 0.0f) walking.AddSpeedMultiplier(multiplier, duration);
     }
 }

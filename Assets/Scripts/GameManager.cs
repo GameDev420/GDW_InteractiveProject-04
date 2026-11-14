@@ -15,6 +15,15 @@ public class GameManager : MonoBehaviour
     public bool GameStarted => gameStarted;
     public bool GameOver => gameOver;
 
+    float gameStartTime = 0f;
+    public float GameStartTime => gameStartTime;
+    public float GameTime => gameStarted ? Time.time - gameStartTime : 0f;
+    
+    float unscaledGameStartTime = 0f;
+    public float UnscaledGameStartTime => unscaledGameStartTime;
+    public float UnscaledGameTime => gameStarted ? Time.unscaledTime - unscaledGameStartTime : 0f;
+
+
     public delegate void GameStartEventHandler();
     public delegate void GameOverEventHandler(PlayerController winner);
     public event GameStartEventHandler OnGameStart;
@@ -48,6 +57,8 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         gameStarted = true;
+        gameStartTime = Time.time;
+        unscaledGameStartTime = Time.unscaledTime;
 
         foreach (var player in PlayerManager.Players)
         {

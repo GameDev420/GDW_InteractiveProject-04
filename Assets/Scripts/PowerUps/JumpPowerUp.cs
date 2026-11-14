@@ -13,13 +13,21 @@ public class JumpPowerUpInstance : PowerUpInstance
     {
         base.Pickup(args);
 
-        if (args.Player.TryGetComponent(out BlobController blob)) blob.jumpspeed *= jumpMultiplier;
+        if (args.Player.TryGetComponent(out BlobController blob))
+        {
+            blob.jumpspeed *= jumpMultiplier;
+            blob.walljumpupspeed *= jumpMultiplier;
+        }
     }
 
     public override void RemovePowerUp(PowerUpArgs args)
     {
         base.RemovePowerUp(args);
 
-        if (args.Player.TryGetComponent(out BlobController blob)) blob.jumpspeed /= jumpMultiplier;
+        if (args.Player.TryGetComponent(out BlobController blob))
+        {
+            blob.jumpspeed /= jumpMultiplier;
+            blob.walljumpupspeed /= jumpMultiplier;
+        }
     }
 }

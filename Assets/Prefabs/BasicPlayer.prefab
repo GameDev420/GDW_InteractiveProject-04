@@ -573,6 +573,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TempMovement
   horizontalOnly: 1
   moveSpeed: 5
+  speedMultipliers: []
 --- !u!143 &7238995962622584994
 CharacterController:
   m_ObjectHideFlags: 0

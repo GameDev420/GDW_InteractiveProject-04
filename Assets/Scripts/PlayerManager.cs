@@ -14,6 +14,8 @@ public class PlayerManager : MonoBehaviour
     public static event PlayerEventHandler PlayerLeft;
     public static readonly List<PlayerController> Players = new();
 
+    public static bool IsSinglePlayer => Players.Count == 1;
+
     [SerializeField] Transform[] spawnPoints = new Transform[0];
     
     private void Awake() => ResetStaticFields();

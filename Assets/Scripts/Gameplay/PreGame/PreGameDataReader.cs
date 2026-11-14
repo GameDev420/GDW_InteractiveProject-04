@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Allow other components to subscribe to the GameManager events before potentially starting game.
+[DefaultExecutionOrder(5)]
 public class PreGameDataReader : MonoBehaviour
 {
     // False in case players wanna play again (with same player configuration)
@@ -8,7 +10,7 @@ public class PreGameDataReader : MonoBehaviour
     [SerializeField] PreGameData preGameData;
     [SerializeField] PlayerInputManager inputManager;
 
-    private void Awake()
+    private void OnEnable()
     {
         if (preGameData == null || inputManager == null || preGameData.Players == null || preGameData.Players.Length == 0) return;
 

@@ -13,6 +13,6 @@ public class SpeedPowerUpInstance : PowerUpInstance
     {
         base.Pickup(args);
 
-        args.Player.GetComponent<TempMovement>().SetSpeedMultiplier(speedMultiplier, Data.Duration);
+        args.Player.GetComponent<TempMovement>().AddSpeedMultiplier(speedMultiplier, Data.Duration);
     }
 }

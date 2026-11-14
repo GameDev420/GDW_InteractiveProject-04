@@ -1,2 +1,15 @@
 fileFormatVersion: 2
 guid: a0b33d7935c298346b251189fd7b31b7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - PickUpModel: {instanceID: 0}
+  - SFX: {fileID: 11400000, guid: 5f698e2838854e348a1dc9576e371dd9, type: 2}
+  - VFXPrefab: {instanceID: 0}
+  - SparkParticlePrefab: {fileID: 3796839842323849606, guid: 5495096c9adb9ed45ab315001a5f4286, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

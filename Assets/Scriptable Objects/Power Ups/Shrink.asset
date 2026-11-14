@@ -17,4 +17,6 @@ MonoBehaviour:
   PickUpModel: {fileID: 3187152005231847421, guid: a03ce5080f0e46b4cbfbe8b4e77ede06, type: 3}
   SFX: {fileID: 11400000, guid: 58db02ff6eb0a4c4e90c46d59ac4e35e, type: 2}
   VFXPrefab: {fileID: 0}
+  EmitSparkOnVisibilityDisabled: 1
+  SparkParticlePrefab: {fileID: 3796839842323849606, guid: 5495096c9adb9ed45ab315001a5f4286, type: 3}
   sizeMultiplier: 0.65

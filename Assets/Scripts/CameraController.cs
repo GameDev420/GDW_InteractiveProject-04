@@ -20,12 +20,19 @@ public class CameraController : MonoBehaviour
 
 
     [Header("Config")]
+    [Tooltip("In meters per second.")]
+    [SerializeField] float pathMoveSpeed = 2.0f;
+    [Tooltip("In meters per second.")]
+    [SerializeField] float singlePlayerPathMoveSpeed = 2.6f;
+    float PathMoveSpeed => PlayerManager.IsSinglePlayer ? singlePlayerPathMoveSpeed : pathMoveSpeed;
+
+    [Space]
     [SerializeField] bool allowLeadingPlayerToControlPosition = false;
     [Tooltip("Adjust this to change how far/behind the camera must be from player progress in the current lap (in normalized time/progress).")]
     [SerializeField] [Range(-1.0f, 1.0f)] float camToPlayerProgressOffset = 0.0f;
-    [Tooltip("In meters per second.")]
-    [SerializeField] float pathMoveSpeed = 2.0f;
-    [SerializeField][Range(0.0f, 1.0f)] float playerRotationWeight = 0.2f;
+    
+    [Space]
+    [SerializeField] [Range(0.0f, 1.0f)] float playerRotationWeight = 0.2f;
     [SerializeField] bool zRotationLock = true;
 
     [Header("Difficulty")]
@@ -146,7 +153,7 @@ public class CameraController : MonoBehaviour
         float race = 1f;
         if (useracespeed) race = CheckpointManager.Current(1f);
 
-        uninfluencedPosition += pathMoveSpeed * race * p.speedMultiplier * deltaTime * (p.point.position - uninfluencedPosition).normalized;
+        uninfluencedPosition += PathMoveSpeed * race * p.speedMultiplier * deltaTime * (p.point.position - uninfluencedPosition).normalized;
 
         // HOLY INEFFICIENCY BTW IM SO SORRY (this whole section, esp. running each frame)
         // Calculate leading player
@@ -265,7 +272,9 @@ public class CameraController : MonoBehaviour
 
         if (useracespeed) return;
 
-        pathMoveSpeed += speedIncreasePerSecond * deltaTime;
+        var additionalSpeed = speedIncreasePerSecond * deltaTime;
+        pathMoveSpeed += additionalSpeed;
+        singlePlayerPathMoveSpeed += additionalSpeed;
     }
 
     void OnNewPathPoint(PathPoint point)

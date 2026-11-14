@@ -10,6 +10,11 @@ public class PowerUpComponent : MonoBehaviour
     [SerializeField] PowerUpData powerUpData;
     [SerializeField] LayerMask playerLayer;
     PowerUpInstance powerUpInstance;
+
+    [Header("Single Player")]
+    [SerializeField] bool enableInSinglePlayer = true;
+    [SerializeField] bool requireActivationInSinglePlayer = false;
+    
     /// <summary>
     /// Determines whether the power up can be obtained by players.
     /// Only activates once a player goes over it once, then deactivates when the next player interacts with it.
@@ -36,11 +41,36 @@ public class PowerUpComponent : MonoBehaviour
         visuals.SetVisibility(false);
     }
 
+    #region Single Player Check
+
+    // Checking for single player, which we can only do once the game has started (hence the need for the callback)
+    private void OnEnable()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.OnGameStart += OnGameStart;
+    }
+    private void OnDisable()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.OnGameStart -= OnGameStart;
+    }
+    void OnGameStart()
+    {
+        // Finally, disable the power-up if it's not meant to be enabled in single player mode
+        if (!enableInSinglePlayer && PlayerManager.IsSinglePlayer) enabled = false;
+        else if (!requireActivationInSinglePlayer)
+        {
+            // Enable visuals if the power-up doesn't require activation in single player mode
+            visuals.SetVisibility(true);
+        }
+    }
+
+    #endregion
+
     private void OnTriggerEnter(Collider other)
     {
         if (playerLayer == (playerLayer | (1 << other.gameObject.layer)))
         {
-            if (!activated)
+            // Only allow activation in multiplayer if the power-up hasn't been activated yet. In single player, we can always activate it.
+            if (!activated && (!PlayerManager.IsSinglePlayer || requireActivationInSinglePlayer))
             {
                 Activate();
                 return;
@@ -56,7 +86,6 @@ public class PowerUpComponent : MonoBehaviour
 
     void Pickup(PlayerController player)
     {
-        
         PowerUpInstance instance = powerUpData.CreatePowerUpInstance();
         instance.Pickup(new PowerUpArgs(player));
 
@@ -68,13 +97,10 @@ public class PowerUpComponent : MonoBehaviour
         Deactivate();
     }
 
-    // Name is misleading - changed this to replenish power up now
     IEnumerator WaitToRemovePowerUp(PowerUpInstance instance, PlayerController player)
     {
         var args = new PowerUpArgs(player);
-
         yield return new WaitUntil(() => instance.CanRemovePowerUp(args));
-
         instance.RemovePowerUp(args);
     }
 

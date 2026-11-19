@@ -5,12 +5,11 @@ public enum HookState { Idle, Flying, Attached }
 [RequireComponent(typeof(LineRenderer))]
 public class GrappleHook : MonoBehaviour
 {
+    public PlayableSFXObject grappleSFX;
 
     public float fireangle = 60f;
     public float hookspeed = 70f;
     public float maxrange = 22f;
-
-    public PlayableSFXObject grappleSFX;
 
     public float reelspeed = 10f;
 
@@ -73,7 +72,7 @@ public class GrappleHook : MonoBehaviour
         Tip = firedfrom = Middle();
         State = HookState.Flying;
 
-        if (grappleSFX != null && grappleSFX.SFX != null) grappleSFX.SFX.TryPlay(this);
+        if (grappleSFX != null) grappleSFX.TryPlay(this);
     }
 
     void Fly(float seconds)

@@ -63,11 +63,11 @@ public class CheckpointManager : MonoBehaviour
 
     void OnPlayerJoined(PlayerController player)
     {
-        if (player.TryGetComponent(out PlayerProgress prog) && !progression.Contains(prog)) progression.Add(prog);
+        if (player != null && player.TryGetComponent(out PlayerProgress prog) && !progression.Contains(prog)) progression.Add(prog);
     }
     void OnPlayerLeft(PlayerController player)
     {
-        if (player.TryGetComponent(out PlayerProgress prog) && progression.Contains(prog)) progression.Remove(prog);
+        if (player != null && player.TryGetComponent(out PlayerProgress prog) && progression.Contains(prog)) progression.Remove(prog);
     }
 
     public bool TryGetCheckpointIndex(Rigidbody point, out uint index)

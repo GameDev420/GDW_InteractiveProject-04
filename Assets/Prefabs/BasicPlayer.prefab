@@ -393,6 +393,7 @@ GameObject:
   - component: {fileID: 7252670682649095212}
   - component: {fileID: 49155922864887035}
   - component: {fileID: 4148012118793685241}
+  - component: {fileID: 2331909903137179014}
   m_Layer: 7
   m_Name: BasicPlayer
   m_TagString: Untagged
@@ -541,6 +542,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 7cc286f0-6c3e-4aaa-8fec-1445b6f780c1
     m_ActionName: 'Player/StartGame[/Keyboard/enter,/DualShock4GamepadHID/start]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2331909903137179014}
+        m_TargetAssemblyTypeName: PlayerPause, Assembly-CSharp
+        m_MethodName: OnPauseInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 888f8c70-e71a-4f47-9140-6636b86b16de
+    m_ActionName: 'Player/Pause[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -766,6 +783,7 @@ MonoBehaviour:
   swingreleaseboost: 1.1
   grapplehop: 6
   swingfloorgap: 0.5
+  wallJumpSFX: {fileID: 11400000, guid: 67d407756f441894b9889f75c7a680e1, type: 2}
   walljumpsidespeed: 10
   wallslidespeed: 4
   nosteertime: 0.14
@@ -880,6 +898,19 @@ MonoBehaviour:
   distancePerStep: 2.7
   runningSFX: {fileID: 11400000, guid: dece10c1e6a73814e96323ef34713569, type: 2}
   controller: {fileID: 7238995962622584994}
+--- !u!114 &2331909903137179014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5207869201672259332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d724f6b8b28a14448a8acaee0607213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPause
+  pauseCooldown: 0.5
 --- !u!1 &7345163092298757157
 GameObject:
   m_ObjectHideFlags: 0

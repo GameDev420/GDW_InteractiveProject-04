@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using System;
 using System.Collections;
 public static class OneShotAudioManager
 {
@@ -121,6 +122,23 @@ public static class OneShotAudioManager
         var time = delay + obj.clip.length;
         yield return useUnscaledTime ? new WaitForSecondsRealtime(time) : new WaitForSeconds(time);
         if (obj != null) sourcePool.ReturnObject(obj);
+    }
+
+    private static IEnumerator WaitToReturnObject(AudioSource obj, float delay, bool useUnscaledTime, Func<bool> shouldStop)
+    {
+        var endTime = (useUnscaledTime ? Time.unscaledTime : Time.time) + (delay + obj.clip.length);
+
+        // Wait until the audio clip has finished playing or the shouldStop condition is no longer met.
+        while ((useUnscaledTime ? Time.unscaledTime : Time.time) < endTime && (shouldStop == null || shouldStop.Invoke()))
+        {
+            yield return null;
+        }
+
+        if (obj != null)
+        {
+            if (obj.isPlaying) obj.Stop();
+            sourcePool.ReturnObject(obj);
+        }
     }
 
     /// <summary>

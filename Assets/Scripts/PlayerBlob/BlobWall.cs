@@ -2,6 +2,8 @@ using UnityEngine;
 
 public partial class BlobController
 {
+    public PlayableSFXObject wallJumpSFX;
+
     public float walljumpsidespeed = 10f;
     public float wallslidespeed = 4f;
     public float nosteertime = 0.14f;
@@ -74,6 +76,8 @@ public partial class BlobController
         nosteertimer = nosteertime;
 
         if (alwaysrun) rundirection = lastwallpush;
+
+        if (wallJumpSFX != null) wallJumpSFX.TryPlay(this);
     }
 
     void ReturnWalkControl(float seconds)

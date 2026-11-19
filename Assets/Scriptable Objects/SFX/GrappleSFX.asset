@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: GrappleSFX
   m_EditorClassIdentifier: Assembly-CSharp::PlayableSFXObject
   SFX:
-    MinimumTimeBetweenPlays: 0
+    MinimumTimeBetweenPlays: 0.05
     Clips:
-    - BaseVolume: 0.8
-      BasePitch: 1
+    - BaseVolume: 0.6
+      BasePitch: 1.125
       SFX: {fileID: 8300000, guid: f058fbb88b39b3449a1f50b8bdd651de, type: 3}
     GroupInfo: {fileID: 11400000, guid: b7bd06e4d5121c046a7f191e6db3f22d, type: 2}

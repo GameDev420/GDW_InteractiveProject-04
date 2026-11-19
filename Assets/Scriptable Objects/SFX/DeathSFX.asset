@@ -15,7 +15,10 @@ MonoBehaviour:
   SFX:
     MinimumTimeBetweenPlays: 0
     Clips:
-    - BaseVolume: 1
+    - BaseVolume: 1.4
       BasePitch: 1
-      SFX: {fileID: 8300000, guid: 7a44abc2004b6d5458ddc49f1fbe481f, type: 3}
+      SFX: {fileID: 8300000, guid: 7cbd0c73e25b5aa47915a147e34b7b0f, type: 3}
+    - BaseVolume: 1.4
+      BasePitch: 1
+      SFX: {fileID: 8300000, guid: d0d76006065ea6e479af81da4c4d9362, type: 3}
     GroupInfo: {fileID: 11400000, guid: b7bd06e4d5121c046a7f191e6db3f22d, type: 2}

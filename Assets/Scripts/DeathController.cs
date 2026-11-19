@@ -39,7 +39,7 @@ public class DeathController : MonoBehaviour
     private void Update()
     {
         // Return if game hasn't started.
-        if (GameManager.Instance != null && !GameManager.Instance.GameStarted) return;
+        if (GameManager.Instance != null && !GameManager.Instance.GameStarted || PauseMenu.IsPaused) return;
 
         var numAlivePlayers = 0;
 

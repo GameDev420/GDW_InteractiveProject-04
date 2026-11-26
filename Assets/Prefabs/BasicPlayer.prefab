@@ -738,10 +738,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 892ba4d57c2e10f40b2858e6c76404df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrappleHook
+  grappleSFX: {fileID: 11400000, guid: 49b23e049d3ae73409c4dee41c0f515d, type: 2}
   fireangle: 60
   hookspeed: 70
   maxrange: 100
-  grappleSFX: {fileID: 11400000, guid: 49b23e049d3ae73409c4dee41c0f515d, type: 2}
   reelspeed: 10
 --- !u!114 &8397137947565723042
 MonoBehaviour:
@@ -789,8 +789,8 @@ MonoBehaviour:
   nosteertime: 0.14
   walljumpupspeed: 12
   walljumpforgiveness: 0.15
-  walljumpfade: 20
-  controlreturntime: 0.25
+  walljumpfade: 550
+  controlreturntime: 0
   walljumpshorthop: 0
   walljumppresswindow: 0.2
   wallgriptime: 0.4

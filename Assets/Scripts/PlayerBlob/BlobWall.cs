@@ -84,7 +84,7 @@ public partial class BlobController
     {
         if (IsSwinging()) walljumppush = false;
 
-        if (CanSteer() && controlreturntime > 0f)
+        if (CanSteer() && controlreturntime > 0f && !IsGrounded) // Added !IsGrounded to give instant control when on ground (aside from nosteertimer, which is fine)
         {
             walkcontrol = Mathf.MoveTowards(walkcontrol, 1f, seconds / controlreturntime);
         }

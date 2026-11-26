@@ -14,4 +14,10 @@ public class MainMenuController : MonoBehaviour
         if (SceneLoader.Instance != null) SceneLoader.Instance.LoadScene(gameSceneIndex);
         else UnityEngine.SceneManagement.SceneManager.LoadScene(gameSceneIndex);
     }
+
+    public void ResetGameData()
+    {
+        SaveSystem.DeleteAll();
+        SaveSystem.Save();
+    }
 }

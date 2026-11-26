@@ -38,7 +38,7 @@ public partial class BlobController
         if (earlyjumptimer <= 0f && walljumppresstimer <= 0f)
             return;
 
-        if (IsGrounded && jumpSFX != null && jumpSFX.SFX != null) jumpSFX.SFX.TryPlay(this);
+        if (IsGrounded && jumpSFX != null) jumpSFX.TryPlay(this);
 
         if (latejumptimer > 0f && earlyjumptimer > 0f)
         {

@@ -785,7 +785,7 @@ MonoBehaviour:
   swingfloorgap: 0.5
   wallJumpSFX: {fileID: 11400000, guid: 67d407756f441894b9889f75c7a680e1, type: 2}
   walljumpsidespeed: 10
-  wallslidespeed: 4
+  wallslidespeed: 12.5
   nosteertime: 0.14
   walljumpupspeed: 12
   walljumpforgiveness: 0.15
@@ -793,8 +793,8 @@ MonoBehaviour:
   controlreturntime: 0
   walljumpshorthop: 0
   walljumppresswindow: 0.2
-  wallgriptime: 0.4
-  wallslidegain: 8
+  wallgriptime: 0.1
+  wallslidegain: 12.5
 --- !u!114 &9060219589749713853
 MonoBehaviour:
   m_ObjectHideFlags: 0

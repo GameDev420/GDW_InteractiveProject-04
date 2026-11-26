@@ -70,7 +70,7 @@ public partial class BlobController
     {
         float wanted = Mathf.Abs(target.x - start.x);
         float moved = Mathf.Abs(transform.position.x - start.x);
-        bool stuck = moved < wanted * 0.25f;
+        bool stuck = moved < wanted * 1.0f; // Was 0.25f
 
         if (controller.isGrounded && !IsGrounded && stuck)
         {

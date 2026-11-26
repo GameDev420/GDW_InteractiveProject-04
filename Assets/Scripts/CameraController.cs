@@ -45,6 +45,12 @@ public class CameraController : MonoBehaviour
     [SerializeField] float zoompadding = 2f; 
     [SerializeField] float zoomspeed = 3f;
 
+    [Header("Single Player Difficulty")]
+    [Tooltip("When enabled, will make the camera only follow from the player's maximum progress, rather than following them moving backward until it catches up.")]
+    [SerializeField] bool followPlayerMaxProgress = true;
+    [Tooltip("Note that this is ADDED to the below world space player offset, also in world space.")]
+    [SerializeField] Vector3 addedSinglePlayerOffset = Vector3.zero;
+
     Camera cam;
     float zoomextra;
 
@@ -85,8 +91,6 @@ public class CameraController : MonoBehaviour
         }
     }
     float OverallProgress => numLaps + LapProgress;
-
-    // Stores camera's position on the path WITHOUT following the leading player.
 
     #endregion
 
@@ -163,31 +167,16 @@ public class CameraController : MonoBehaviour
 
         // Uninfluenced Camera movement
         if (!allowLeadingPlayerToControlPosition || OverallProgress + camToPlayerProgressOffset > maxProgress)
+        {
             smoothedPosition.TargetValue = uninfluencedPosition;
+        }
         // Follow leading player (if they're ahead of camera)
         else
         {
-            /*var validPlayers = 0;
-
-            // Different from the average rotation position since the leading player may be weighted differently in each
-            // Still could definitely be optimized
-            var avgPos = Vector3.zero;
-            for (int i = 0; i < PlayerManager.Players.Count; i++)
-            {
-                var player = PlayerManager.Players[i];
-                if (player == null || player.IsDead) continue;
-
-                if (player.gameObject == leadingPlayer.gameObject) avgPos += player.transform.position * leadingPlayerWeightMultiplier;
-                else avgPos += player.transform.position;
-
-                validPlayers++;
-            }*/
-
-            //smoothedPosition.TargetValue = (avgPos / Mathf.Max(validPlayers + leadingPlayerWeightMultiplier - 1, 1)) + worldSpacePlayerOffset;
-
             smoothedPosition.TargetValue = leadingPlayer.transform.position + worldSpacePlayerOffset;
         }
 
+        if (PlayerManager.IsSinglePlayer) smoothedPosition.TargetValue += addedSinglePlayerOffset;
 
         smoothedPosition.Smooth(deltaTime);
         transform.position = smoothedPosition.SmoothedValue;

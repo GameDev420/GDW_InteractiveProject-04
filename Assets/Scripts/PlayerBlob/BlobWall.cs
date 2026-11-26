@@ -121,7 +121,7 @@ public partial class BlobController
 
         if (walltouchtime < wallgriptime)
         {
-            velocity.y = 0f; 
+            velocity.y = -2.1f; // Was 0.0f, but that made player "stick" to walls which felt awkward sometimes. This is more of a temporary fix.
         }
         else
         {

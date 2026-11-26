@@ -5,10 +5,32 @@ public class GameplayHUD : MonoBehaviour
 {
     const bool USE_UNSCALED_TIME = false;
 
+    [Tooltip("Used for the animator, if there's one found on the Lap Text.")]
+    [SerializeField] string lapPopTriggerName = "Pop";
+    [SerializeField] TMP_Text lapText;
+    Animator lapAnim;
+    string lapPrefix;
     [SerializeField] TMP_Text timeText;
     float localStartTime = 0f; // To avoid dependency on GameManager for time tracking if it's null
 
     void Awake() => localStartTime = USE_UNSCALED_TIME ? Time.unscaledTime : Time.time;
+
+    void OnEnable()
+    {
+        if (lapText != null)
+        {
+            lapPrefix = lapText.text;
+            lapAnim = lapText.GetComponent<Animator>();
+        }
+
+        if (PlayerManager.Players.Count > 0 && PlayerManager.Players[0] != null && PlayerManager.Players[0].TryGetComponent(out PlayerProgress progress))
+            progress.OnLapCompleted += OnLapCompleted;
+    }
+    void OnDisable()
+    {
+        if (PlayerManager.Players.Count > 0 && PlayerManager.Players[0] != null && PlayerManager.Players[0].TryGetComponent(out PlayerProgress progress))
+            progress.OnLapCompleted -= OnLapCompleted;
+    }
 
     void Update() => UpdateTimeText();
 
@@ -36,5 +58,13 @@ public class GameplayHUD : MonoBehaviour
 
         timeText.text = $"{minutes:00}:{seconds:00}.{milliseconds:00}";
 
+    }
+
+    void OnLapCompleted(PlayerProgress progress)
+    {
+        if (CheckpointManager.Instance != null && CheckpointManager.Instance.GetLeadingPlayer() != progress) return;
+
+        if (lapText != null) lapText.text = $"{lapPrefix}{progress.LapsCompleted}";
+        if (lapAnim != null) lapAnim.SetTrigger(lapPopTriggerName);
     }
 }

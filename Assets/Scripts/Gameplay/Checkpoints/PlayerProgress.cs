@@ -2,6 +2,15 @@ using UnityEngine;
 
 public class PlayerProgress : MonoBehaviour
 {
+    #region Events
+    
+    public delegate void LapCompletedEvent(PlayerProgress playerProgress);
+    public event LapCompletedEvent OnLapCompleted;
+
+    #endregion
+
+    #region Properties
+
     Transform currentCheckpoint, nextCheckpoint;
 
     public float Progress => currentCheckpoint == null || nextCheckpoint == null ? 0.0f : Vector3Extensions.InverseLerp(currentCheckpoint.position, nextCheckpoint.position, transform.position);
@@ -10,6 +19,8 @@ public class PlayerProgress : MonoBehaviour
 
     uint checkpointIndex;
     public uint CheckpointIndex => checkpointIndex;
+
+    #endregion
 
     private void Start()
     {
@@ -41,6 +52,10 @@ public class PlayerProgress : MonoBehaviour
 
         nextCheckpoint = CheckpointManager.Instance.GetCheckpointFromIndex(currentIndex + 1);
 
-        if (currentIndex == 0) lapsCompleted++;
+        if (currentIndex == 0)
+        {
+            lapsCompleted++;
+            if (OnLapCompleted != null) OnLapCompleted.Invoke(this);
+        }
     }
 }

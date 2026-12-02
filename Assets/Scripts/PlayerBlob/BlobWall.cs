@@ -29,11 +29,25 @@ public partial class BlobController
     bool cameoffwalljump; 
 
     float walkcontrol = 1f; 
-    bool walljumppush; 
+    bool walljumppush;
+
+    public float ledgehop = 7f;
 
     void CheckWalls()
     {
         wallpush = 0;
+
+        // a real wall reaches your head. a step only touches your feet or middle,
+        // so it's something to climb onto, not something to grip or wall jump off
+        if (WallAt(HeadHeight(), Vector3.left)) wallpush = 1;
+        if (WallAt(HeadHeight(), Vector3.right)) wallpush = -1;
+
+        if (wallpush == 0 && !IsGrounded)
+        {
+            bool stepleft = StepOnSide(Vector3.left) && heldx < 0f;
+            bool stepright = StepOnSide(Vector3.right) && heldx > 0f;
+            if ((stepleft || stepright) && velocity.y < ledgehop) velocity.y = ledgehop;
+        }
 
         if (WallOnSide(Vector3.left)) wallpush = 1;
         if (WallOnSide(Vector3.right)) wallpush = -1;
@@ -54,6 +68,16 @@ public partial class BlobController
         float head = controller.height - controller.radius;
 
         return WallAt(feet, direction) || WallAt(middle, direction) || WallAt(head, direction);
+    }
+
+    float HeadHeight()
+    {
+        return controller.height - controller.radius;
+    }
+    bool StepOnSide(Vector3 direction)
+    {
+        bool low = WallAt(controller.radius, direction) || WallAt(controller.center.y, direction);
+        return low && !WallAt(HeadHeight(), direction);
     }
 
     bool WallAt(float height, Vector3 direction)

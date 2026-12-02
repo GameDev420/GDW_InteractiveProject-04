@@ -394,6 +394,7 @@ GameObject:
   - component: {fileID: 49155922864887035}
   - component: {fileID: 4148012118793685241}
   - component: {fileID: 2331909903137179014}
+  - component: {fileID: 3610047258960816164}
   m_Layer: 7
   m_Name: BasicPlayer
   m_TagString: Untagged
@@ -795,6 +796,7 @@ MonoBehaviour:
   walljumppresswindow: 0.2
   wallgriptime: 0.1
   wallslidegain: 12.5
+  ledgehop: 7
 --- !u!114 &9060219589749713853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -911,6 +913,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPause
   pauseCooldown: 0.5
+--- !u!114 &3610047258960816164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5207869201672259332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d87dcd3a2098ac244a14fc3f4ab41075, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlobSquash
+  Juicemodel: {fileID: 6170998451223608668}
+  stretchamount: 0.02
+  maxstretch: 1.3
+  landsquash: 0.025
+  maxsquash: 0.65
+  springiness: 300
+  wobble: 14
 --- !u!1 &7345163092298757157
 GameObject:
   m_ObjectHideFlags: 0

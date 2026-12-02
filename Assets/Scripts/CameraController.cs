@@ -40,6 +40,9 @@ public class CameraController : MonoBehaviour
 
     [SerializeField] bool useracespeed = true;
 
+    [SerializeField] float easeintime = 1f; 
+    float easein = 1f; 
+
     //zoom out to put everyone 
     [SerializeField] float maxzoomout = 14f; 
     [SerializeField] float zoompadding = 2f; 
@@ -135,8 +138,12 @@ public class CameraController : MonoBehaviour
 
     #region Private Methods
 
-    void OnGameStart() => movementEnabled = true;
-    void OnGameOver(PlayerController player) => movementEnabled = false;
+    void OnGameStart()
+    {
+        movementEnabled = true;
+        easein = 0f;
+    }
+        void OnGameOver(PlayerController player) => movementEnabled = false;
 
     void UpdatePosition(float deltaTime)
     {
@@ -156,6 +163,10 @@ public class CameraController : MonoBehaviour
 
         float race = 1f;
         if (useracespeed) race = CheckpointManager.Current(1f);
+
+        //speed up gently to full speed after the start
+        if (easeintime > 0f) easein = Mathf.MoveTowards(easein, 1f, deltaTime / easeintime);
+        else easein = 1f;
 
         uninfluencedPosition += PathMoveSpeed * race * p.speedMultiplier * deltaTime * (p.point.position - uninfluencedPosition).normalized;
 

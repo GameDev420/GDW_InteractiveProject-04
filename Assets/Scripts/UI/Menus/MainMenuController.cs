@@ -11,8 +11,13 @@ public class MainMenuController : MonoBehaviour
     {
         if (preGameWriter != null) preGameWriter.WritePreGameData();
 
-        if (SceneLoader.Instance != null) SceneLoader.Instance.LoadScene(gameSceneIndex);
-        else UnityEngine.SceneManagement.SceneManager.LoadScene(gameSceneIndex);
+        int scene = gameSceneIndex;
+        LevelSelect levelselect = FindAnyObjectByType<LevelSelect>();
+        if (levelselect != null) scene = levelselect.ChosenScene();
+
+
+        if (SceneLoader.Instance != null) SceneLoader.Instance.LoadScene(scene);
+        else UnityEngine.SceneManagement.SceneManager.LoadScene(scene);
     }
 
     public void ResetGameData()

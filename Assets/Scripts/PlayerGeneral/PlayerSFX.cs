@@ -1,12 +1,13 @@
 using UnityEngine;
 
 /// <summary>
-/// Currently just running SFX, but should be migrated to support most other player sound effects if possible (for organization).
+/// Currently just running, but should be migrated to support most other player sound effects if possible (for organization).
 /// </summary>
 public class PlayerSFX : MonoBehaviour
 {
     [SerializeField] float distancePerStep = 0.5f;
     [SerializeField] PlayableSFXObject runningSFX;
+    [SerializeField] PlayableSFXObject landingSFX;
     [SerializeField] CharacterController controller;
     Vector3 prevPos;
     float distanceTraveled; // resets upon reaching distancePerStep

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public static class GhostTypes
 {
+    [System.Serializable]
     public struct GhostData
     {
         /// <summary>
@@ -11,14 +12,21 @@ public static class GhostTypes
         public float tickRate;
         public List<GhostFrame> frames;
         float duration;
-        public readonly float Duration => duration;
+        public float Duration
+        {
+            get
+            {
+                if (duration == 0.0f) CalculateDuration();
+                return duration;
+            }
+        }
 
         public GhostData(float TickRate, List<GhostFrame> Frames)
         {
             tickRate = TickRate;
             frames = Frames;
-            // Calculate duration automatically if frames are provided, otherwise set to 0.0f
-            duration = Frames != null && Frames.Count > 0 ? Frames.Count / tickRate : 0.0f;
+            duration = 0.0f;
+            CalculateDuration();
         }
 
         public void AddFrame(GhostFrame frame)
@@ -28,9 +36,13 @@ public static class GhostTypes
         }
 
         public void SetDuration(float Duration) => duration = Duration;
+        // Calculate duration automatically if frames are provided, otherwise set to 0.0f.
+        public void CalculateDuration() => SetDuration(frames != null && frames.Count > 0 ? frames.Count / tickRate : 0.0f);
 
-        public readonly string ToJSON() => JsonUtility.ToJson(this);
+        public readonly string ToJSON() => JsonUtility.ToJson(this, false);
     }
+    
+    [System.Serializable]
     public struct GhostFrame
     {
         public Vector3 position;

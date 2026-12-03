@@ -4,13 +4,16 @@ using static GhostTypes;
 
 public class GhostPlayer : MonoBehaviour
 {
-    [SerializeField] Transform target;
-    GhostData ghost;
+    [SerializeField] protected bool loop = true;
+    [SerializeField] protected Transform target;
+    [SerializeField] protected GameObject ghostPrefab;
+    
+    /// <summary>
+    /// The ghost data to play. Typically used for replaying recorded ghost data in singleplayer.
+    /// </summary>
+    protected GhostData ghost;
 
-    public void SetGhost(GhostData ghostData)
-    {
-        ghost = ghostData;
-    }
+    public void SetGhost(GhostData ghostData) => ghost = ghostData;
     public void PlayGhost(GhostData ghostData)
     {
         SetGhost(ghostData);
@@ -20,41 +23,95 @@ public class GhostPlayer : MonoBehaviour
     {
         if (ghost.frames == null || ghost.frames.Count == 0)
         {
-            Debug.LogWarning("No ghost frames to play.");
+            Debug.LogWarning("No ghost frames to play.", this);
             return;
         }
-        StartCoroutine(PlayGhostCoroutine(ghost, target));
+        if (ghost.Duration <= 0.0f)
+        {
+            Debug.LogWarning("Ghost duration is invalid.", this);
+            return;
+        }
+
+        if (target != null && !target.gameObject.activeSelf) target.gameObject.SetActive(true);
+
+        StartCoroutine(PlayGhostCoroutine());
     }
 
-    static IEnumerator PlayGhostCoroutine(GhostData ghost, Transform target)
+    protected IEnumerator PlayGhostCoroutine()
     {
-        var startTime = Time.time;
+        var firstLoop = true;
 
-        while (Time.time - startTime < ghost.Duration)
+        while (loop || firstLoop)
         {
-            var frameFloat = Mathf.Max(0, Time.time - startTime) * ghost.tickRate;
-            var frameIndex = Mathf.FloorToInt(frameFloat);
-
-            if (frameIndex < ghost.frames.Count)
+            // Interpolate from the last frame to the first frame
+            // Could probably work this into the main loop, but I'm lazy
+            if (!firstLoop)
             {
-                var frame = ghost.frames[frameIndex];
-
-                Vector3 pos;
-                var rot = frame.rotation;
-
-                if (frameIndex > 0)
+                var interpStartTime = Time.time;
+                var lastFrame = ghost.frames[^1];
+                var interpDuration = 1.0f / ghost.tickRate;
+                while (Time.time - interpStartTime < interpDuration)
                 {
-                    var prevFrame = ghost.frames[frameIndex - 1];
-                    pos = Vector3.Lerp(prevFrame.position, frame.position, frameFloat - frameIndex);
-                }
-                else
-                {
-                    pos = frame.position;
+                    var interpolatedFrame = GetInterpolatedFrame(Time.time - interpStartTime, ghost, lastFrame); // using the last frame of ghost path as the start frame to interpolate from
+                    target.SetPositionAndRotation(interpolatedFrame.position, interpolatedFrame.rotation);
+                    
+                    yield return null;
                 }
 
-                target.SetPositionAndRotation(pos, rot);
             }
-            yield return null;
+
+            var startTime = Time.time;
+            while (Time.time - startTime < ghost.Duration)
+            {
+                var interpolatedFrame = GetInterpolatedFrame(Time.time - startTime, ghost);
+                target.SetPositionAndRotation(interpolatedFrame.position, interpolatedFrame.rotation);
+                
+                yield return null;
+            }
+
+            firstLoop = false;
         }
+
+        // Disable target when finished playing
+        if (target != null) target.gameObject.SetActive(false);
+    }
+
+    protected virtual void InitTarget()
+    {
+        if (target == null && ghostPrefab != null) target = Instantiate(ghostPrefab).transform;
+    }
+
+    static protected GhostFrame GetInterpolatedFrame(float timeElapsed, GhostData ghost)
+    {
+        if (ghost.frames == null || ghost.frames.Count == 0)
+            return new GhostFrame(Vector3.zero, Quaternion.identity);
+
+        var frameFloat = Mathf.Max(0, timeElapsed) * ghost.tickRate;
+        var frameIndex = Mathf.FloorToInt(frameFloat) % ghost.frames.Count;
+        
+        return GetInterpolatedFrame(ghost.frames[frameIndex], ghost.frames[(frameIndex + 1) % ghost.frames.Count], frameFloat - frameIndex);
+    }
+
+    static protected GhostFrame GetInterpolatedFrame(float timeElapsed, GhostData ghost, GhostFrame startFrame, int frameOffset = 0)
+    {
+        if (ghost.frames == null || ghost.frames.Count == 0)
+            return new GhostFrame(Vector3.zero, Quaternion.identity);
+
+        var frameFloat = Mathf.Max(0, timeElapsed) * ghost.tickRate;
+        var frameIndex = Mathf.FloorToInt(frameFloat) % ghost.frames.Count + frameOffset;
+
+        print("interpolating between index: " + ghost.frames.IndexOf(startFrame) + " and " + frameIndex + " from time: " + timeElapsed + " with position: " + GetInterpolatedFrame(startFrame, ghost.frames[frameIndex], frameFloat - frameIndex).position);
+
+        var frame = ghost.frames[frameIndex];
+
+        return GetInterpolatedFrame(startFrame, frame, frameFloat - frameIndex);
+    }
+
+    static protected GhostFrame GetInterpolatedFrame(GhostFrame a, GhostFrame b, float t)
+    {
+        return new GhostFrame(
+            Vector3.Lerp(a.position, b.position, t),
+            Quaternion.Slerp(a.rotation, b.rotation, t)
+        );
     }
 }

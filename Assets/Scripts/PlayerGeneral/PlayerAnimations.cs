@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(BlobController))]
 public class PlayerAnimations : MonoBehaviour
 {
     [SerializeField] float referenceMaxSpeed = 5.0f;
     [SerializeField] string moveSpeedParameterName = "MoveSpeed";
     [SerializeField] string airborneParameterName = "IsInAir";
     [SerializeField] Animator anim;
+    [SerializeField] LayerMask groundMask;
 
     BlobController blob;
     Vector3 prevPos;
@@ -19,7 +19,7 @@ public class PlayerAnimations : MonoBehaviour
 
     private void Awake()
     {
-        blob = GetComponent<BlobController>();
+        TryGetComponent(out blob);
 
         moveSpeedParameterHash = Animator.StringToHash(moveSpeedParameterName);
         airborneParameterHash = Animator.StringToHash(airborneParameterName);
@@ -30,7 +30,9 @@ public class PlayerAnimations : MonoBehaviour
         var posDelta = transform.position - prevPos;
 
         anim.SetFloat(moveSpeedParameterHash, Mathf.Max(Mathf.Abs(posDelta.x / (Time.deltaTime * referenceMaxSpeed)), xMove));
-        anim.SetBool(airborneParameterHash, !blob.IsGrounded);
+        
+        if (blob != null) anim.SetBool(airborneParameterHash, !blob.IsGrounded);
+        else anim.SetBool(airborneParameterHash, !IsGrounded());
 
         prevPos = transform.position;
     }
@@ -39,4 +41,6 @@ public class PlayerAnimations : MonoBehaviour
     {
         xMove = Mathf.Abs(context.ReadValue<Vector2>().x);
     }
+
+    bool IsGrounded() => Physics.Raycast(transform.position, Vector3.down, 0.1f, groundMask);
 }

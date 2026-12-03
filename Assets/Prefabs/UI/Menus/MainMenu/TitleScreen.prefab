@@ -428,7 +428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3737654604536495701, guid: 02bb6e4d0933aac409732d5dc8126d82, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: CloseGame
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3737654604536495701, guid: 02bb6e4d0933aac409732d5dc8126d82, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

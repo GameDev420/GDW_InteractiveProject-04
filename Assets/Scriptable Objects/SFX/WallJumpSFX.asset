@@ -17,5 +17,5 @@ MonoBehaviour:
     Clips:
     - BaseVolume: 1
       BasePitch: 1.33
-      SFX: {fileID: 8300000, guid: a44d3c3ad4e3f07459d53aeac6617541, type: 3}
+      SFX: {fileID: 8300000, guid: 34f9ec420594fe040b77e256150be860, type: 3}
     GroupInfo: {fileID: 11400000, guid: b7bd06e4d5121c046a7f191e6db3f22d, type: 2}

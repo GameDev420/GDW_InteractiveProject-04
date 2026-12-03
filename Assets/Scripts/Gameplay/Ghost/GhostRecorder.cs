@@ -4,39 +4,59 @@ using static GhostTypes;
 
 public class GhostRecorder : MonoBehaviour
 {
-    const string RECORD_GHOST_PREFS_KEY = "RECORD_GHOST";
+    public const string BEST_GHOST_DATA = "BEST_GHOST_DATA";
 
-    [SerializeField] float tickRate = 20.0f;
+    [SerializeField] [Min(0.0f)] float tickRate = 20.0f;
     [SerializeField] bool unscaledTime = false;
     GhostData ghostData;
+    GhostData? bestGhost = null;
+    float BestTime => bestGhost?.Duration ?? float.MaxValue;
     bool recording = false;
     Coroutine recordingCoroutine;
 
-    float bestTime;
+    PlayerProgress target;
 
     void Awake()
     {
-        bestTime = SaveSystem.GetValue(RECORD_GHOST_PREFS_KEY, float.MaxValue);
+        var json = SaveSystem.GetValue(BEST_GHOST_DATA, string.Empty);
+        if (!string.IsNullOrEmpty(json))
+        {
+            bestGhost = JsonUtility.FromJson<GhostData>(json);
+        }
     }
 
     void OnEnable()
     {
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.OnGameStart += StartRecording;
-            GameManager.Instance.OnGameOver += StopRecording;
-        }
+        if (GameManager.Instance != null) GameManager.Instance.OnGameStart += OnGameStart;
     }
     void OnDisable()
     {
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.OnGameStart -= StartRecording;
-            GameManager.Instance.OnGameOver -= StopRecording;
-        }
+        if (GameManager.Instance != null) GameManager.Instance.OnGameStart -= OnGameStart;
+        if (target != null) target.OnLapCompleted -= OnLapCompleted;
+    }
+
+    // Only record ghosts in single player mode
+    void OnGameStart()
+    {
+        if (!PlayerManager.IsSinglePlayer || PlayerManager.Players.Count == 0 || PlayerManager.Players[0] == null) return;
+        target = PlayerManager.Players[0].GetComponent<PlayerProgress>();
+
+        if (target != null) target.OnLapCompleted += OnLapCompleted;
+
+        StartRecording();
     }
     
-    void StartRecording()
+    void OnLapCompleted(PlayerProgress player)
+    {
+        if (player.LapsCompleted < 1) return;
+
+        StopRecording();
+        StartRecording();
+    }
+
+    public bool IsRecording() => recording;
+
+    public void StartRecording()
     {
         if (recordingCoroutine != null) StopCoroutine(recordingCoroutine);
 
@@ -44,9 +64,10 @@ public class GhostRecorder : MonoBehaviour
         else recordingCoroutine = StartCoroutine(RecordGhost());
     }
 
-    void StopRecording(PlayerController winner)
+    public void StopRecording()
     {
         if (!recording) return;
+        
         recording = false;
 
         if (recordingCoroutine != null)
@@ -54,18 +75,28 @@ public class GhostRecorder : MonoBehaviour
             StopCoroutine(recordingCoroutine);
             recordingCoroutine = null;
         }
+
+        ghostData.CalculateDuration();
+
+        if (ghostData.Duration < BestTime && ghostData.Duration > 0)
+        {
+            string json = ghostData.ToJSON();
+            SaveSystem.SetValue(BEST_GHOST_DATA, json);
+            
+            SaveSystem.Save();
+        }
     }
 
     IEnumerator RecordGhost()
     {
         recording = true;
         ghostData = new GhostData(tickRate, new());
-        
-        var wait = new WaitForSeconds(tickRate);
+
+        var wait = new WaitForSeconds(1.0f / tickRate);
 
         while (recording)
         {
-            ghostData.AddFrame(new(transform.position, transform.rotation));
+            ghostData.AddFrame(new(target.transform.position, target.transform.rotation));
             yield return wait;
         }
         recording = false;
@@ -78,11 +109,12 @@ public class GhostRecorder : MonoBehaviour
         recording = true;
         ghostData = new GhostData(tickRate, new());
 
-        var wait = new WaitForSecondsRealtime(tickRate);
+        var wait = new WaitForSecondsRealtime(1.0f / tickRate);
 
         recording = true;
         while (recording)
         {
+            ghostData.AddFrame(new(target.transform.position, target.transform.rotation));
             yield return wait;
         }
         recording = false;

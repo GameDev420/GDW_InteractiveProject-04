@@ -20,14 +20,16 @@ public class GameplayHUD : MonoBehaviour
         if (lapText != null)
         {
             lapPrefix = lapText.text;
+            lapText.text = $"{lapPrefix}1";
             lapAnim = lapText.GetComponent<Animator>();
         }
 
-        if (PlayerManager.Players.Count > 0 && PlayerManager.Players[0] != null && PlayerManager.Players[0].TryGetComponent(out PlayerProgress progress))
-            progress.OnLapCompleted += OnLapCompleted;
+        if (GameManager.Instance != null) GameManager.Instance.OnGameStart += OnGameStart;
     }
     void OnDisable()
     {
+        if (GameManager.Instance != null) GameManager.Instance.OnGameStart -= OnGameStart;
+
         if (PlayerManager.Players.Count > 0 && PlayerManager.Players[0] != null && PlayerManager.Players[0].TryGetComponent(out PlayerProgress progress))
             progress.OnLapCompleted -= OnLapCompleted;
     }
@@ -60,11 +62,17 @@ public class GameplayHUD : MonoBehaviour
 
     }
 
+    void OnGameStart()
+    {
+        if (PlayerManager.Players.Count > 0 && PlayerManager.Players[0] != null && PlayerManager.Players[0].TryGetComponent(out PlayerProgress progress))
+            progress.OnLapCompleted += OnLapCompleted;
+    }
+
     void OnLapCompleted(PlayerProgress progress)
     {
         if (CheckpointManager.Instance != null && CheckpointManager.Instance.GetLeadingPlayer() != progress) return;
 
-        if (lapText != null) lapText.text = $"{lapPrefix}{progress.LapsCompleted}";
+        if (lapText != null) lapText.text = $"{lapPrefix}{progress.LapsCompleted+1}";
         if (lapAnim != null) lapAnim.SetTrigger(lapPopTriggerName);
     }
 }

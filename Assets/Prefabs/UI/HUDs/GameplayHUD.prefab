@@ -223,6 +223,7 @@ GameObject:
   - component: {fileID: 7499343548847875698}
   - component: {fileID: 6825041968329059143}
   - component: {fileID: 227452534352045758}
+  - component: {fileID: 8926270116640445635}
   m_Layer: 5
   m_Name: LapText
   m_TagString: Untagged
@@ -240,7 +241,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6261581151120038264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -277,7 +278,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lap 1
+  m_text: 'Lap '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6b601d7f359dfde41afe4104dba0b4d3, type: 2}
   m_sharedMaterial: {fileID: 4728252383432443080, guid: 6b601d7f359dfde41afe4104dba0b4d3, type: 2}
@@ -349,6 +350,28 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!95 &8926270116640445635
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6403677115646436336}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f0e280022d7dccf41a28b2357fde5eec, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7838843522855120356
 GameObject:
   m_ObjectHideFlags: 0
@@ -400,4 +423,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d409d3e92979504fa08d79ad71ea2fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayHUD
+  lapPopTriggerName: Pop
+  lapText: {fileID: 227452534352045758}
   timeText: {fileID: 3398687868238606999}

@@ -34,6 +34,7 @@ public class GhostPlayer : MonoBehaviour
 
         if (target != null && !target.gameObject.activeSelf) target.gameObject.SetActive(true);
 
+        StopAllCoroutines();
         StartCoroutine(PlayGhostCoroutine());
     }
 
@@ -53,7 +54,7 @@ public class GhostPlayer : MonoBehaviour
                 while (Time.time - interpStartTime < interpDuration)
                 {
                     var interpolatedFrame = GetInterpolatedFrame(Time.time - interpStartTime, ghost, lastFrame); // using the last frame of ghost path as the start frame to interpolate from
-                    target.SetPositionAndRotation(interpolatedFrame.position, interpolatedFrame.rotation);
+                    if (target != null) target.SetPositionAndRotation(interpolatedFrame.position, interpolatedFrame.rotation);
                     
                     yield return null;
                 }
@@ -64,7 +65,7 @@ public class GhostPlayer : MonoBehaviour
             while (Time.time - startTime < ghost.Duration)
             {
                 var interpolatedFrame = GetInterpolatedFrame(Time.time - startTime, ghost);
-                target.SetPositionAndRotation(interpolatedFrame.position, interpolatedFrame.rotation);
+                if (target != null) target.SetPositionAndRotation(interpolatedFrame.position, interpolatedFrame.rotation);
                 
                 yield return null;
             }

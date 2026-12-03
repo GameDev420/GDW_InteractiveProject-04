@@ -13,12 +13,12 @@ public class GhostRecorder : MonoBehaviour
     float BestTime => bestGhost?.Duration ?? float.MaxValue;
     bool recording = false;
     Coroutine recordingCoroutine;
-
     PlayerProgress target;
 
     void Awake()
     {
-        var json = SaveSystem.GetValue(BEST_GHOST_DATA, string.Empty);
+        var levelName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; // Temporary for multiple levels in prototype
+        var json = SaveSystem.GetValue($"{levelName}_{BEST_GHOST_DATA}", string.Empty);
         if (!string.IsNullOrEmpty(json))
         {
             bestGhost = JsonUtility.FromJson<GhostData>(json);
@@ -81,9 +81,11 @@ public class GhostRecorder : MonoBehaviour
         if (ghostData.Duration < BestTime && ghostData.Duration > 0)
         {
             string json = ghostData.ToJSON();
-            SaveSystem.SetValue(BEST_GHOST_DATA, json);
-            
+            var levelName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; // Temporary for multiple levels in prototype
+            SaveSystem.SetValue($"{levelName}_{BEST_GHOST_DATA}", json);
             SaveSystem.Save();
+
+            bestGhost = ghostData;
         }
     }
 
@@ -120,5 +122,17 @@ public class GhostRecorder : MonoBehaviour
         recording = false;
 
         recordingCoroutine = null;
+    }
+
+    public bool TryGetBestGhost(out GhostData ghost)
+    {
+        if (bestGhost.HasValue)
+        {
+            ghost = bestGhost.Value;
+            return true;
+        }
+        
+        ghost = default;
+        return false;
     }
 }

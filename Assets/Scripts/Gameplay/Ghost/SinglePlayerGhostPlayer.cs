@@ -30,7 +30,9 @@ public class SinglePlayerGhostPlayer : GhostPlayer
         {
             if (PlayerManager.Players.Count > 0 && PlayerManager.Players[0] != null && PlayerManager.Players[0].TryGetComponent(out player)) player.OnLapCompleted += OnPlayerLapCompleted;
 
-            var json = SaveSystem.GetValue(GhostRecorder.BEST_GHOST_DATA, string.Empty);
+            // temporary measure for the second level
+            var levelName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            var json = SaveSystem.GetValue($"{levelName}_{GhostRecorder.BEST_GHOST_DATA}", string.Empty);
             if (!string.IsNullOrEmpty(json))
             {
                 InitTarget();
@@ -44,6 +46,13 @@ public class SinglePlayerGhostPlayer : GhostPlayer
     void OnPlayerLapCompleted(PlayerProgress _)
     {
         if (player.LapsCompleted <= 0) return;
+
+        // Temporary measure for prototype
+        if (TryGetComponent(out GhostRecorder recorder) && recorder.TryGetBestGhost(out var bestGhost))
+        {
+            SetGhost(bestGhost);
+            InitTarget();
+        }
 
         if (loopOnPlayerLap && !loop) PlayGhost();
     }

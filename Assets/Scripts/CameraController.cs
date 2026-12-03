@@ -49,8 +49,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] float zoomspeed = 3f;
 
     [Header("Single Player Difficulty")]
-    [Tooltip("When enabled, will make the camera only follow from the player's maximum progress, rather than following them moving backward until it catches up.")]
-    [SerializeField] bool followPlayerMaxProgress = true;
+    //[Tooltip("When enabled, will make the camera only follow from the player's maximum progress, rather than following them moving backward until it catches up.")]
+    //[SerializeField] bool followPlayerMaxProgress = true; // Didn't finish this in time. Would still be nice to have, but not necessary for the prototype
     [Tooltip("Note that this is ADDED to the below world space player offset, also in world space.")]
     [SerializeField] Vector3 addedSinglePlayerOffset = Vector3.zero;
 
